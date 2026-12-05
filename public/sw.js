@@ -13,7 +13,8 @@
 // v64: Correção do botão Abrir (Pedidos) e Ficha (Clientes) nos cards mobile
 // v65: Habilitação de rolagem (.erp-scrollable-area) na tabela de Pedidos no desktop
 // v66: Tabela de Pedidos padrão moderno (chip compacto de Itens + filtro STATUS no topo)
-const CACHE_NAME = 'missuenos-pwa-v66';
+// v67: Fallback offline mínimo de navegação (Network-First) e resposta segura para instalabilidade PWA Android/iOS
+const CACHE_NAME = 'missuenos-pwa-v67';
 const STATIC_ASSETS = [
   '/manifest.json',
   '/favicon.ico',
@@ -35,18 +36,20 @@ self.addEventListener('install', (event) => {
   );
 });
 
-// Ativação: expurga imediatamente TODOS os caches antigos e recarrega janelas ativas
+// Ativação: expurga imediatamente apenas caches antigos e recarrega janelas só em atualização
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
+      const obsoletos = keys.filter((key) => key !== CACHE_NAME);
       return Promise.all(
-        keys.map((key) => {
+        obsoletos.map((key) => {
           console.log('[PWA SW] Removendo cache obsoleto:', key);
           return caches.delete(key);
         })
-      );
-    }).then(() => {
-      // Notifica e recarrega todas as janelas abertas do ERP
+      ).then(() => obsoletos.length);
+    }).then((qtdObsoletos) => {
+      if (!qtdObsoletos) return;
+      // Notifica e recarrega janelas abertas apenas quando houve atualização de versão
       return self.clients.matchAll({ type: 'window' }).then((clients) => {
         for (const client of clients) {
           try {
@@ -87,15 +90,26 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(event.request)
         .then((networkResponse) => {
+          // Mantém Network-First, mas guarda um fallback offline válido para o documento inicial
+          if (isNavegacaoOuHtml && networkResponse && networkResponse.ok && url.origin === self.location.origin) {
+            const copiaReq = networkResponse.clone();
+            const copiaRoot = (url.pathname === '/' || url.pathname === '/index.html') ? networkResponse.clone() : null;
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(event.request, copiaReq).catch(() => {});
+              if (copiaRoot) {
+                cache.put('/index.html', copiaRoot).catch(() => {});
+              }
+            }).catch(() => {});
+          }
           return networkResponse;
         })
         .catch(() => {
           return caches.match(event.request).then((cachedResponse) => {
             if (cachedResponse) return cachedResponse;
             if (isNavegacaoOuHtml) {
-              return caches.match('/index.html') || caches.match('/');
+              return caches.match('/index.html').then((idx) => idx || caches.match('/')).then((fb) => fb || Response.error());
             }
-            return null;
+            return Response.error();
           });
         })
     );

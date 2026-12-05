@@ -192,17 +192,21 @@ test('MOBILE TICKET 06: Não-regressão desktop garantida (mobile-cards-containe
   );
 });
 
-test('MOBILE TICKET 07: Service Worker atualizado para v66 e inclui mobile.css', () => {
+test('MOBILE TICKET 07: Service Worker atualizado (>= v66) e inclui mobile.css', () => {
   const swPath = path.join(rootDir, 'public', 'sw.js');
   const swContent = fs.readFileSync(swPath, 'utf8');
 
   assert.ok(
-    swContent.includes('missuenos-pwa-v66') || swContent.includes('missuenos-pwa-v65'),
-    'sw.js deve conter a versão atualizada missuenos-pwa-v66'
+    swContent.includes('missuenos-pwa-v67') || swContent.includes('missuenos-pwa-v66'),
+    'sw.js deve conter a versão atualizada missuenos-pwa-v67'
   );
   assert.ok(
     swContent.includes('/mobile.css'),
     'sw.js deve incluir /mobile.css na lista de STATIC_ASSETS'
+  );
+  assert.ok(
+    swContent.includes('Response.error()'),
+    'sw.js deve retornar Response.error() em falhas offline sem fallback em vez de null'
   );
 });
 
@@ -274,4 +278,33 @@ test('MOBILE TICKET 08: Integridade estrutural do HTML (divs balanceadas nos mó
   verificarBalanceamentoModulo('modulo-clientes-conteudo');
   verificarBalanceamentoModulo('modulo-produtos-conteudo');
   verificarBalanceamentoModulo('modulo-pedidos-conteudo');
+});
+
+test('PWA INSTALADOR: Banner Android/iOS, Sheet Guia iOS, atalho no login e manifest válido', () => {
+  const htmlPath = path.join(rootDir, 'public', 'index.html');
+  const htmlContent = fs.readFileSync(htmlPath, 'utf8');
+  const manifestPath = path.join(rootDir, 'public', 'manifest.json');
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+
+  assert.ok(htmlContent.includes('id="pwa-install-banner"'), 'index.html deve conter o banner #pwa-install-banner');
+  assert.ok(htmlContent.includes('id="btn-instalar-app"'), 'index.html deve conter o botão real #btn-instalar-app no DOM');
+  assert.ok(htmlContent.includes('id="btn-instalar-app-atalho"'), 'index.html deve conter atalho discreto no rodapé do login');
+  assert.ok(htmlContent.includes('id="modal-pwa-ios-guia"'), 'index.html deve conter o Bottom Sheet guia #modal-pwa-ios-guia');
+  assert.ok(htmlContent.includes('window.obterContextoInstalacaoPwa'), 'index.html deve expor detector de contexto Android/iOS/WebView');
+  assert.ok(htmlContent.includes('window.dispensarBannerPwa'), 'index.html deve permitir dispensar o banner temporariamente');
+
+  // Garante que as meta tags Apple não estão duplicadas no <head>
+  const ocorrenciasAppleCapable = (htmlContent.match(/name="apple-mobile-web-app-capable"/g) || []).length;
+  assert.equal(ocorrenciasAppleCapable, 1, 'Meta tag apple-mobile-web-app-capable não deve estar duplicada');
+
+  // Garante que o listener popstate não está mais preso dentro de atualizarSistemaERP
+  const idxAtualizar = htmlContent.indexOf('window.atualizarSistemaERP = async function');
+  const idxPopstate = htmlContent.indexOf("window.addEventListener('popstate'");
+  assert.ok(idxAtualizar !== -1 && idxPopstate > idxAtualizar, 'popstate deve existir após atualizarSistemaERP');
+  const trechoEntre = htmlContent.slice(idxAtualizar, idxPopstate);
+  assert.ok(trechoEntre.includes('finally {'), 'atualizarSistemaERP deve fechar antes do registro de popstate');
+
+  // Garante ícones separados (any e maskable) no manifest.json
+  const purposes = manifest.icons.map((i) => i.purpose);
+  assert.ok(purposes.includes('any') && purposes.includes('maskable'), 'manifest.json deve separar purpose any e maskable');
 });

@@ -7,8 +7,6 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="format-detection" content="telephone=no">
   <title>Mis Sueños ERP | Gestão Integrada de Couros, Clientes & Fiscal</title>
   <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -5477,6 +5475,196 @@
     #modal-auth-login {
       background: #070d18 !important;
       background: radial-gradient(circle at 50% 35%, #0f1c34 0%, #070d18 80%) !important;
+      overflow-y: auto;
+    }
+
+    /* ========================================================
+       INSTALADOR PWA MODERNO (ANDROID 1-CLIQUE & GUIA IOS APPLE)
+       ======================================================== */
+    #pwa-install-banner {
+      display: none;
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      z-index: 10000005;
+      max-width: 460px;
+      margin: 0 auto;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+      align-items: center;
+      gap: 12px;
+      animation: pwaSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    body.pwa-banner-visivel #modal-auth-login {
+      padding-bottom: calc(104px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+
+    body:not(.nao-autenticado).pwa-banner-visivel #pwa-install-banner {
+      bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .pwa-banner-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #0b1120;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .pwa-banner-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pwa-banner-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pwa-banner-title {
+      color: #f8fafc;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.25;
+      margin: 0 0 2px 0;
+    }
+
+    .pwa-banner-sub {
+      color: #94a3b8;
+      font-size: 11.5px;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .pwa-banner-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .pwa-btn-instalar {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #ffffff;
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      min-height: 36px;
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .pwa-btn-instalar:active {
+      transform: scale(0.95);
+    }
+
+    .pwa-btn-dispensar {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #94a3b8;
+      width: 30px;
+      height: 30px;
+      min-height: 30px !important;
+      border-radius: 50%;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+
+    #modal-pwa-ios-guia {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10000010;
+      background: rgba(2, 6, 15, 0.78);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .pwa-ios-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: #0f172a;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-bottom: none;
+      border-radius: 22px 22px 0 0;
+      padding: 10px 20px calc(22px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.75);
+      animation: pwaSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      color: #f8fafc;
+    }
+
+    .pwa-ios-handle {
+      width: 40px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      margin: 0 auto 14px auto;
+    }
+
+    .pwa-ios-step {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .pwa-ios-step-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(14, 165, 233, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #38bdf8;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .pwa-ios-step-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #38bdf8;
+      flex-shrink: 0;
+    }
+
+    @keyframes pwaSlideUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     #auth-seletor-modo-container {
@@ -24819,7 +25007,24 @@ function projetarFluxoCaixa(pedidos = [], financeiro = [], opcoes = {}) {
         if (!silencioso && typeof mostrarToast === 'function') {
           mostrarToast('Atualizando aplicação e limpando cache...', 'info');
         }
-        // =========================================================================
+        if ('serviceWorker' in navigator) {
+          const regs = await navigator.serviceWorker.getRegistrations();
+          for (const reg of regs) {
+            await reg.update().catch(() => {});
+          }
+        }
+        if ('caches' in window) {
+          const keys = await caches.keys();
+          await Promise.all(keys.map(k => caches.delete(k)));
+        }
+      } catch (e) {
+        console.warn('[PWA] Aviso na limpeza de cache:', e);
+      } finally {
+        window.location.reload();
+      }
+    };
+
+    // =========================================================================
     // NAVEGAÇÃO MOBILE: SUPORTE AO BOTÃO VOLTAR DO CELULAR (HISTORY API / POPSTATE)
     // =========================================================================
     window.addEventListener('popstate', function(event) {
@@ -24844,23 +25049,7 @@ function projetarFluxoCaixa(pedidos = [], financeiro = [], opcoes = {}) {
     }
 
     if ('serviceWorker' in navigator) {
-          const regs = await navigator.serviceWorker.getRegistrations();
-          for (const reg of regs) {
-            await reg.update().catch(() => {});
-          }
-        }
-        if ('caches' in window) {
-          const keys = await caches.keys();
-          await Promise.all(keys.map(k => caches.delete(k)));
-        }
-      } catch (e) {
-        console.warn('[PWA] Aviso na limpeza de cache:', e);
-      } finally {
-        window.location.reload();
-      }
-    };
-
-    if ('serviceWorker' in navigator) {
+      const jaTinhaController = Boolean(navigator.serviceWorker.controller);
       window.addEventListener('load', () => {
         // Registra o Service Worker desativando o cache HTTP ({ updateViaCache: 'none' })
         navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then((reg) => {
@@ -24886,10 +25075,10 @@ function projetarFluxoCaixa(pedidos = [], financeiro = [], opcoes = {}) {
         });
       });
 
-      // Recarrega automaticamente quando o novo Service Worker assume o controle
+      // Recarrega automaticamente apenas quando há troca de versão de um SW já ativo (não na 1ª visita)
       let recarregando = false;
       navigator.serviceWorker.addEventListener('controllerchange', () => {
-        if (!recarregando) {
+        if (jaTinhaController && !recarregando) {
           recarregando = true;
           console.log('[PWA] Novo Service Worker ativo, recarregando aplicação...');
           window.location.reload();
@@ -24904,29 +25093,247 @@ function projetarFluxoCaixa(pedidos = [], financeiro = [], opcoes = {}) {
       });
     }
 
+    // =========================================================================
+    // INSTALADOR PWA MODERNO (ANDROID 1-CLIQUE, WEBVIEW & GUIA iOS APPLE)
+    // =========================================================================
+    const PWA_DISMISS_STORAGE_KEY = 'missuenos_pwa_banner_dispensado_em';
+    const PWA_DISMISS_TTL_MS = 7 * 24 * 60 * 60 * 1000;
     let deferredPrompt = null;
+    let pwaInstalacaoAceita = false;
+
+    window.obterContextoInstalacaoPwa = function() {
+      const ua = (navigator.userAgent || '').toLowerCase();
+      const ehStandalone = Boolean(
+        (window.matchMedia && (
+          window.matchMedia('(display-mode: standalone)').matches ||
+          window.matchMedia('(display-mode: fullscreen)').matches
+        )) ||
+        window.navigator.standalone === true ||
+        (document.referrer && document.referrer.startsWith('android-app://'))
+      );
+      const ehIos = /iphone|ipad|ipod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const ehIpad = /ipad/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      const ehAndroid = /android/.test(ua);
+      const ehMobile = ehIos || ehAndroid;
+      const ehWebViewInApp = /whatsapp|instagram|fbav|fban|line\/|; wv\)/.test(ua);
+
+      let dispensadoRecentemente = false;
+      try {
+        const salvo = Number(localStorage.getItem(PWA_DISMISS_STORAGE_KEY) || 0);
+        if (salvo > 0 && (Date.now() - salvo) < PWA_DISMISS_TTL_MS) {
+          dispensadoRecentemente = true;
+        }
+      } catch (e) {}
+
+      return {
+        ehStandalone,
+        ehIos,
+        ehIpad,
+        ehAndroid,
+        ehMobile,
+        ehWebViewInApp,
+        dispensadoRecentemente,
+        temPromptNativo: Boolean(deferredPrompt)
+      };
+    };
+
+    window.atualizarBannerInstalacaoPwa = function() {
+      const banner = document.getElementById('pwa-install-banner');
+      const btnBanner = document.getElementById('btn-instalar-app');
+      const tituloEl = document.getElementById('pwa-banner-title');
+      const subEl = document.getElementById('pwa-banner-sub');
+      const atalhoLogin = document.getElementById('btn-instalar-app-atalho');
+      if (!banner || !btnBanner) return;
+
+      const ctx = window.obterContextoInstalacaoPwa();
+
+      if (ctx.ehStandalone || pwaInstalacaoAceita) {
+        banner.style.display = 'none';
+        document.body.classList.remove('pwa-banner-visivel');
+        if (atalhoLogin) atalhoLogin.style.display = 'none';
+        return;
+      }
+
+      const elegivelBannerAutomatico = !ctx.dispensadoRecentemente && (
+        ctx.temPromptNativo ||
+        ctx.ehIos ||
+        ctx.ehWebViewInApp ||
+        ctx.ehAndroid
+      );
+
+      if (elegivelBannerAutomatico && ctx.ehMobile) {
+        if (ctx.ehWebViewInApp) {
+          if (tituloEl) tituloEl.textContent = 'Instalar Mis Sueños ERP';
+          if (subEl) subEl.textContent = ctx.ehIos ? 'Abra no Safari para instalar no iPhone' : 'Abra no Chrome para instalar como aplicativo';
+          btnBanner.textContent = 'Como abrir';
+        } else if (ctx.temPromptNativo) {
+          if (tituloEl) tituloEl.textContent = 'Instalar Mis Sueños ERP';
+          if (subEl) subEl.textContent = 'Acesso rápido em tela cheia no seu celular';
+          btnBanner.textContent = 'Instalar';
+        } else if (ctx.ehIos) {
+          if (tituloEl) tituloEl.textContent = ctx.ehIpad ? 'Instalar no iPad' : 'Instalar no iPhone';
+          if (subEl) subEl.textContent = 'Adicione à Tela de Início em 2 toques';
+          btnBanner.textContent = 'Instalar';
+        } else {
+          if (tituloEl) tituloEl.textContent = 'Instalar Mis Sueños ERP';
+          if (subEl) subEl.textContent = 'Adicione o atalho de aplicativo no Android';
+          btnBanner.textContent = 'Instalar';
+        }
+
+        banner.style.display = 'flex';
+        document.body.classList.add('pwa-banner-visivel');
+        // Evita duplicidade visual quando o banner flutuante já está visível na tela
+        if (atalhoLogin) atalhoLogin.style.display = 'none';
+        return;
+      }
+
+      banner.style.display = 'none';
+      document.body.classList.remove('pwa-banner-visivel');
+
+      if (atalhoLogin) {
+        atalhoLogin.style.display = (ctx.ehMobile || ctx.temPromptNativo) ? 'inline-flex' : 'none';
+      }
+    };
+
+    window.dispensarBannerPwa = function() {
+      try {
+        localStorage.setItem(PWA_DISMISS_STORAGE_KEY, String(Date.now()));
+      } catch (e) {}
+      window.atualizarBannerInstalacaoPwa();
+    };
+
+    window.abrirGuiaInstalacaoPwa = function() {
+      const modal = document.getElementById('modal-pwa-ios-guia');
+      const titulo = document.getElementById('pwa-guia-titulo');
+      const sub = document.getElementById('pwa-guia-sub');
+      const passosContainer = document.getElementById('pwa-guia-passos');
+      if (!modal || !passosContainer) return;
+
+      const ctx = window.obterContextoInstalacaoPwa();
+      const iconeShareApple = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>';
+      const iconePlusBox = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>';
+      const iconeMenuAndroid = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
+
+      let htmlPassos = '';
+      if (ctx.ehWebViewInApp) {
+        if (titulo) titulo.textContent = ctx.ehIos ? 'Abra no Safari para Instalar' : 'Abra no Chrome para Instalar';
+        if (sub) sub.textContent = 'Navegadores internos (como WhatsApp ou Instagram) bloqueiam a instalação de aplicativos.';
+        htmlPassos = `
+          <div class="pwa-ios-step">
+            <div class="pwa-ios-step-num">1</div>
+            <div class="pwa-ios-step-icon">${ctx.ehIos ? iconeShareApple : iconeMenuAndroid}</div>
+            <div style="font-size: 13px; color: #e2e8f0; line-height: 1.4;">Toque no menu do navegador acima ou abaixo (<strong>${ctx.ehIos ? '⋯ ou Compartilhar' : '⋮'}</strong>).</div>
+          </div>
+          <div class="pwa-ios-step">
+            <div class="pwa-ios-step-num">2</div>
+            <div class="pwa-ios-step-icon">${iconePlusBox}</div>
+            <div style="font-size: 13px; color: #e2e8f0; line-height: 1.4;">Escolha <strong>${ctx.ehIos ? 'Abrir no Safari' : 'Abrir no navegador / Chrome'}</strong> e depois toque em <strong>Instalar</strong>.</div>
+          </div>
+        `;
+      } else if (ctx.ehIos) {
+        if (titulo) titulo.textContent = ctx.ehIpad ? 'Instalar no iPad' : 'Instalar no iPhone';
+        if (sub) sub.textContent = 'A Apple permite instalar aplicativos web pelo Safari em 3 toques simples:';
+        htmlPassos = `
+          <div class="pwa-ios-step">
+            <div class="pwa-ios-step-num">1</div>
+            <div class="pwa-ios-step-icon">${iconeShareApple}</div>
+            <div style="font-size: 13px; color: #e2e8f0; line-height: 1.4;">Toque no botão <strong>Compartilhar</strong> na barra do Safari.</div>
+          </div>
+          <div class="pwa-ios-step">
+            <div class="pwa-ios-step-num">2</div>
+            <div class="pwa-ios-step-icon">${iconePlusBox}</div>
+            <div style="font-size: 13px; color: #e2e8f0; line-height: 1.4;">Role as opções e toque em <strong>Adicionar à Tela de Início</strong>.</div>
+          </div>
+          <div class="pwa-ios-step">
+            <div class="pwa-ios-step-num">3</div>
+            <div class="pwa-ios-step-icon">✓</div>
+            <div style="font-size: 13px; color: #e2e8f0; line-height: 1.4;">Toque em <strong>Adicionar</strong> no canto superior direito.</div>
+          </div>
+        `;
+      } else {
+        if (titulo) titulo.textContent = 'Instalar no Android';
+        if (sub) sub.textContent = 'Caso a janela automática não apareça, instale diretamente pelo menu do Chrome:';
+        htmlPassos = `
+          <div class="pwa-ios-step">
+            <div class="pwa-ios-step-num">1</div>
+            <div class="pwa-ios-step-icon">${iconeMenuAndroid}</div>
+            <div style="font-size: 13px; color: #e2e8f0; line-height: 1.4;">Toque no ícone de menu <strong>(⋮)</strong> no canto superior direito do Chrome.</div>
+          </div>
+          <div class="pwa-ios-step">
+            <div class="pwa-ios-step-num">2</div>
+            <div class="pwa-ios-step-icon">${iconePlusBox}</div>
+            <div style="font-size: 13px; color: #e2e8f0; line-height: 1.4;">Selecione <strong>Adicionar à tela inicial</strong> ou <strong>Instalar aplicativo</strong>.</div>
+          </div>
+        `;
+      }
+
+      passosContainer.innerHTML = htmlPassos;
+      modal.style.display = 'flex';
+    };
+
+    window.fecharGuiaInstalacaoPwa = function() {
+      const modal = document.getElementById('modal-pwa-ios-guia');
+      if (modal) modal.style.display = 'none';
+    };
+
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredPrompt = e;
-      const btn = document.getElementById('btn-instalar-app');
-      if (btn) btn.style.display = 'inline-flex';
+      window.atualizarBannerInstalacaoPwa();
     });
 
     window.instalarPwaApp = async function() {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      const { outcome } = await deferredPrompt.userChoice;
-      console.log('[PWA] Escolha do usuario:', outcome);
-      deferredPrompt = null;
-      const btn = document.getElementById('btn-instalar-app');
-      if (btn) btn.style.display = 'none';
+      const ctx = window.obterContextoInstalacaoPwa();
+      if (deferredPrompt) {
+        try {
+          deferredPrompt.prompt();
+          const { outcome } = await deferredPrompt.userChoice;
+          console.log('[PWA] Escolha do usuario:', outcome);
+          if (outcome === 'accepted') {
+            pwaInstalacaoAceita = true;
+            deferredPrompt = null;
+            window.atualizarBannerInstalacaoPwa();
+          }
+        } catch (err) {
+          console.warn('[PWA] Falha ao acionar prompt nativo:', err);
+          window.abrirGuiaInstalacaoPwa();
+        }
+        return;
+      }
+      if (ctx.ehMobile) {
+        window.abrirGuiaInstalacaoPwa();
+      }
     };
 
     window.addEventListener('appinstalled', () => {
       console.log('[PWA] Mis Suenos ERP instalado com sucesso!');
-      const btn = document.getElementById('btn-instalar-app');
-      if (btn) btn.style.display = 'none';
+      pwaInstalacaoAceita = true;
+      deferredPrompt = null;
+      window.fecharGuiaInstalacaoPwa();
+      window.atualizarBannerInstalacaoPwa();
+      if (typeof mostrarToast === 'function') {
+        mostrarToast('Aplicativo Mis Sueños instalado na tela inicial!', 'sucesso');
+      }
     });
+
+    function inicializarInstaladorPwa() {
+      const ctx = window.obterContextoInstalacaoPwa();
+      if (ctx.ehStandalone) return;
+      if (ctx.ehIos || ctx.ehWebViewInApp) {
+        setTimeout(() => window.atualizarBannerInstalacaoPwa(), 450);
+      } else if (ctx.ehAndroid) {
+        // Aguarda janela curta para o beforeinstallprompt nativo; se não disparar, exibe fallback orientativo
+        setTimeout(() => window.atualizarBannerInstalacaoPwa(), 1400);
+      } else {
+        window.atualizarBannerInstalacaoPwa();
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', inicializarInstaladorPwa);
+    } else {
+      inicializarInstaladorPwa();
+    }
   </script>
 
 
@@ -25281,14 +25688,53 @@ function projetarFluxoCaixa(pedidos = [], financeiro = [], opcoes = {}) {
 
         <!-- AÇÕES AUXILIARES DA TELA DE LOGIN: TROCA DE SENHA & POLÍTICAS DO TERMINAL -->
         <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding: 0 4px; gap: 8px; flex-wrap: wrap;">
-          <button type="button" onclick="abrirModalTrocarSenhaLogin()" style="background: none; border: none; color: #38bdf8; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; text-decoration: underline; padding: 4px 0;" title="Permite que qualquer operador altere sua senha pessoal antes de entrar no sistema">
+          <button type="button" onclick="abrirModalTrocarSenhaLogin()" tabindex="-1" style="background: none; border: none; color: #38bdf8; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; text-decoration: underline; padding: 4px 0;" title="Permite que qualquer operador altere sua senha pessoal antes de entrar no sistema">
             🔑 Alterar Minha Senha
           </button>
-          <button type="button" onclick="abrirWizardSeguranca()" style="background: none; border: none; color: #94a3b8; font-size: 11px; cursor: pointer; text-decoration: underline; display: inline-flex; align-items: center; gap: 4px;" title="Configurar políticas de autenticação deste computador">
+          <button type="button" id="btn-instalar-app-atalho" onclick="instalarPwaApp()" tabindex="-1" data-ui-action="pwa.instalar" style="display: none; background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); color: #38bdf8; font-size: 11.5px; font-weight: 700; cursor: pointer; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px;" title="Instalar Mis Sueños ERP como aplicativo no celular">
+            📲 Instalar App
+          </button>
+          <button type="button" onclick="abrirWizardSeguranca()" tabindex="-1" style="background: none; border: none; color: #94a3b8; font-size: 11px; cursor: pointer; text-decoration: underline; display: inline-flex; align-items: center; gap: 4px;" title="Configurar políticas de autenticação deste computador">
             ⚙️ Políticas deste Terminal
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- BANNER FLUTUANTE MODERNO DE INSTALAÇÃO PWA (ANDROID 1-CLIQUE & iOS) -->
+  <div id="pwa-install-banner" role="region" aria-label="Instalar aplicativo Mis Sueños ERP">
+    <div class="pwa-banner-icon">
+      <img src="/icon-192.png" alt="Mis Sueños ERP">
+    </div>
+    <div class="pwa-banner-info">
+      <div class="pwa-banner-title" id="pwa-banner-title">Instalar Mis Sueños ERP</div>
+      <p class="pwa-banner-sub" id="pwa-banner-sub">Acesse como aplicativo em tela cheia</p>
+    </div>
+    <div class="pwa-banner-actions">
+      <button type="button" id="btn-instalar-app" class="pwa-btn-instalar" onclick="instalarPwaApp()" tabindex="-1" data-ui-action="pwa.instalar">Instalar</button>
+      <button type="button" id="btn-fechar-pwa-banner" class="pwa-btn-dispensar" onclick="dispensarBannerPwa()" tabindex="-1" aria-label="Fechar aviso de instalação" title="Agora não">✕</button>
+    </div>
+  </div>
+
+  <!-- BOTTOM SHEET GUIA VISUAL DE INSTALAÇÃO (iOS SAFARI / WEBVIEW / FALLBACK ANDROID) -->
+  <div id="modal-pwa-ios-guia" role="dialog" aria-modal="true" aria-labelledby="pwa-guia-titulo" onclick="if (event.target === this) fecharGuiaInstalacaoPwa();">
+    <div class="pwa-ios-sheet">
+      <div class="pwa-ios-handle"></div>
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <div class="pwa-banner-icon">
+            <img src="/icon-192.png" alt="Mis Sueños ERP">
+          </div>
+          <div>
+            <h3 id="pwa-guia-titulo" style="margin: 0; font-size: 16px; font-weight: 800; color: #fff;">Instalar no iPhone</h3>
+            <p id="pwa-guia-sub" style="margin: 2px 0 0 0; font-size: 12px; color: #94a3b8;">Adicione à Tela de Início para abrir em tela cheia.</p>
+          </div>
+        </div>
+        <button type="button" onclick="fecharGuiaInstalacaoPwa()" tabindex="-1" aria-label="Fechar guia" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); color: #cbd5e1; width: 32px; height: 32px; min-height: 32px !important; border-radius: 50%; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;">✕</button>
+      </div>
+      <div id="pwa-guia-passos"></div>
+      <button type="button" onclick="fecharGuiaInstalacaoPwa()" tabindex="-1" style="width: 100%; margin-top: 6px; padding: 12px; border-radius: 12px; border: 1px solid rgba(56, 189, 248, 0.4); background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff; font-size: 13.5px; font-weight: 800; cursor: pointer;">Entendi</button>
     </div>
   </div>
 
