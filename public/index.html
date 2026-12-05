@@ -3932,16 +3932,19 @@
         position: fixed !important;
         top: 0 !important;
         bottom: 0 !important;
-        left: -290px !important;
+        left: 0 !important;
         width: 280px !important;
-        z-index: 9999 !important;
-        transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        max-width: 84vw !important;
+        height: 100dvh !important;
+        z-index: 10000 !important;
+        transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease !important;
         box-shadow: 10px 0 30px rgba(0, 0, 0, 0.8) !important;
         padding-top: calc(14px + var(--sat)) !important;
         padding-bottom: calc(14px + var(--sab)) !important;
+        transform: translateX(-105%) !important;
       }
       .erp-sidebar.mobile-open {
-        transform: translateX(290px) !important;
+        transform: translateX(0) !important;
       }
 
       /* Modais no formato Bottom Sheet (Padrão iOS/Android) */
@@ -4266,6 +4269,34 @@
     .erp-sidebar-backdrop.active {
       opacity: 1;
       pointer-events: auto;
+    }
+
+    /* Garante no celular que a gaveta lateral fique ACIMA do .mobile-sidebar-backdrop (z-index: 9998) */
+    @media (max-width: 768px) {
+      body .erp-sidebar {
+        top: 0 !important;
+        left: 0 !important;
+        bottom: 0 !important;
+        width: 280px !important;
+        max-width: 84vw !important;
+        height: 100dvh !important;
+        z-index: 10000 !important;
+        padding-top: calc(14px + var(--sat)) !important;
+        padding-bottom: calc(14px + var(--sab)) !important;
+        transform: translateX(-105%) !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+      body .erp-sidebar.mobile-open {
+        transform: translateX(0) !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+      .erp-sidebar-backdrop {
+        display: none !important;
+      }
     }
 
     /* ÁREA PRINCIPAL DO ERP EM TELA CHEIA (100% VIEWPORT) */
@@ -11989,7 +12020,7 @@
           }
         });
         sidebar.addEventListener('mouseleave', () => {
-          if (window.innerWidth < 1180) agendarFechamentoSidebar();
+          if (window.innerWidth > 768 && window.innerWidth < 1180) agendarFechamentoSidebar();
         });
 
         // Ao clicar em qualquer opção do menu, fecha suavemente a gaveta

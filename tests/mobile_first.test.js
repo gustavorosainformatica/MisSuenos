@@ -307,4 +307,10 @@ test('PWA INSTALADOR: Banner Android/iOS, Sheet Guia iOS, atalho no login e mani
   // Garante ícones separados (any e maskable) no manifest.json
   const purposes = manifest.icons.map((i) => i.purpose);
   assert.ok(purposes.includes('any') && purposes.includes('maskable'), 'manifest.json deve separar purpose any e maskable');
+
+  // Garante que no mobile a sidebar tem z-index acima do backdrop (9998) sem ser sobrescrita por 999
+  assert.ok(
+    htmlContent.includes('body .erp-sidebar') && htmlContent.includes('z-index: 10000 !important'),
+    'index.html deve garantir z-index 10000 para a sidebar mobile acima do backdrop'
+  );
 });
